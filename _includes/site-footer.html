@@ -1,0 +1,30 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Albion Bame</p>
+      <p class="site-footer__role">Principal Software Engineer · Mentor</p>
+    </div>
+
+    <nav class="site-footer__links" aria-label="Elsewhere">
+      <ul>
+        {% if site.linkedin_username %}<li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" rel="me noopener">LinkedIn</a></li>{% endif %}
+        {% if site.github_username %}<li><a href="https://github.com/{{ site.github_username }}" rel="me noopener">GitHub</a></li>{% endif %}
+        {% if site.email %}<li><a href="mailto:{{ site.email | encode_email }}">Email</a></li>{% endif %}
+        <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+      </ul>
+    </nav>
+
+    <nav class="site-footer__more" aria-label="More from this site">
+      <p class="eyebrow">More</p>
+      <ul>
+        <li><a href="/recommended-books">Books</a></li>
+        <li><a href="/medium">Medium</a></li>
+        <li><a href="/journals">Journals</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="site-footer__legal">
+    <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author_name }}. Opinions expressed here are my own and not those of my current or previous employers.</p>
+  </div>
+</footer>

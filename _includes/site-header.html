@@ -1,0 +1,27 @@
+{%- comment -%}
+  Primary navigation. Static on purpose: the old Contentful-generated navbar.html is no longer included.
+  Secondary pages (learning paths, books, Medium, journals, German resources) live in the footer.
+{%- endcomment -%}
+{%- assign path = page.url -%}<header class="site-header" id="top">
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label="Albion Bame, home">
+      <span class="brand__mark" aria-hidden="true">AB</span>
+      <span class="brand__name">Albion Bame</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="nav-toggle__label">Menu</span>
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="site-nav__list">
+        <li><a href="/"{%- if path == '/' or path == '/index.html' %} aria-current="page"{%- endif -%}>Home</a></li>
+        <li><a href="/mentoring"{%- if path contains '/mentoring' %} aria-current="page"{%- endif -%}>Mentoring</a></li>
+        <li><a href="/about"{%- if path contains '/about' %} aria-current="page"{%- endif -%}>About</a></li>
+        <li><a href="/posts/"{%- if path contains '/posts' or path contains '/post/' %} aria-current="page"{%- endif -%}>Writing</a></li>
+      </ul>
+      <a class="btn btn--primary btn--small site-nav__cta" href="/contact">Let’s talk</a>
+    </nav>
+  </div>
+</header>

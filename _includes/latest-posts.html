@@ -1,0 +1,18 @@
+<section class="section" aria-labelledby="writing-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">Writing and reflections</p>
+      <h2 id="writing-title" class="h-serif">Thoughts, lessons and things I’ve learned along the way.</h2>
+      <p class="lead">Sharing experiences, engineering principles and reflections on the journey of becoming a better engineer and leader.</p>
+      <ul class="taglist" aria-label="Writing themes">
+        {% for c in site.data.mentoring.post_categories %}<li>{{ c }}</li>{% endfor %}
+      </ul>
+    </header>
+    <div class="cards cards--3">
+      {% for post in site.posts limit: 3 %}
+        {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+    <p class="section__more"><a class="btn btn--ghost" href="/posts/">Browse all articles</a></p>
+  </div>
+</section>

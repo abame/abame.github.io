@@ -18,13 +18,17 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: A. Bame
+title: Albion Bame
 email: albionbame@gmail.com
-slogan: Demystifying Software Development
+slogan: Engineering Mentoring & Technical Leadership
 description: >- # this means to ignore newlines until "baseurl:"
-  Howdy, I’m Albion, <br/>
-  An Albanian Software Engineer living in Frankfurt, Germany. <br/>
-  I'm a fan of DIY, cycling, and camping with an interest in travel and reading.
+  I'm Albion Bame, a Principal Software Engineer passionate about mentoring software engineers, technical leadership, engineering growth and sharing experience.
+tagline: "Principal Software Engineer · Mentor · Lifelong Learner"
+author_name: "Albion Bame"
+portrait: /img/albion-portrait.webp
+portrait_placeholder: false
+portrait_alt: "Portrait of Albion Bame"
+social_image: /img/social-share.png
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://albionba.me" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: albionbame

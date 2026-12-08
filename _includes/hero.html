@@ -1,0 +1,17 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow">{{ site.tagline }}</p>
+      <h1 id="hero-title" class="display">Grow as an engineer. Evolve as a leader.</h1>
+      <p class="lead">I’m Albion, a Principal Software Engineer who believes that great engineering is about more than writing code. It’s about thinking critically, making thoughtful decisions, sharing knowledge and helping others grow.</p>
+      <p class="lead">Through mentoring, writing and sharing experiences, I want to help engineers navigate their professional journeys.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/mentoring">Explore mentoring</a>
+        <a class="btn btn--ghost" href="/posts/">Read my thoughts</a>
+      </div>
+    </div>
+    <figure class="portrait{% if site.portrait_placeholder %} portrait--placeholder{% endif %}">
+      <img src="{{ site.portrait | relative_url }}" alt="{{ site.portrait_alt }}" width="864" height="1152" fetchpriority="high" decoding="async">
+    </figure>
+  </div>
+</section>

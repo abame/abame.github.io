@@ -1,24 +1,58 @@
 ---
-layout: page
-title: About Me
-description: Software Engineer
-background: '/img/bg-about.png'
+layout: default
+title: About
+seo_title: "About Albion Bame | Principal Software Engineer & Mentor"
+description: "Albion Bame is a Principal Software Engineer based in Frankfurt am Main, originally from Albania, who enjoys building software, sharing knowledge and mentoring other engineers."
 ---
 
-<p>Howdy, I’m Albion.</p>
+<header class="page-hero">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow">About</p>
+      <h1 class="display display--md">An engineer first. A mentor by choice.</h1>
+      <p class="lead">Howdy, I’m Albion. I’m a Principal Software Engineer living in Frankfurt am Main, Germany, originally from Albania.</p>
+      <p>I’ve spent most of my career in the unglamorous but unforgiving part of software: commerce and finance systems, the kind that break loudly and expensively when they’re wrong. Along the way I learned that becoming a better engineer isn’t really about writing better code. It’s about developing judgment, communicating clearly under pressure, and learning to recognize good decisions before you’ve seen how they turn out. That’s also why I care about mentoring: most of what actually makes someone senior isn’t technical at all.</p>
+    </div>
+    <figure class="portrait{% if site.portrait_placeholder %} portrait--placeholder{% endif %}">
+      <img src="{{ site.portrait | relative_url }}" alt="{{ site.portrait_alt }}" width="864" height="1152" fetchpriority="high" decoding="async">
+    </figure>
+  </div>
+</header>
 
-<p>I’m a Software Engineer living in Frankfurt am Main, Germany, originally from Albania.</p>
+<section class="section section--tight" aria-labelledby="journey-title">
+  <div class="wrap prose">
+    <h2 id="journey-title" class="h-serif">My engineering journey</h2>
+    <p>I started out in Tirana, small teams, scrappy projects, a lot of PHP, learning by doing more than by plan. Moving to Germany and joining the backend team at Lillydoo was my first real lesson in ownership: I inherited the payments domain and learned fast that “it works” and “it’s trustworthy” are very different bars to clear. At Thinksurance, I led a platform from monolith to microservices end to end, the first time I had to live with every architectural decision I made, not just propose one and hand it off.</p>
+    <p>The bigger shift came at Emma. I joined as a backend engineer on the online store and ended up technical lead on a two-year migration touching the platform behind most of the company’s revenue, the kind of project that teaches you the hardest part of a rebuild usually isn’t the code, it’s keeping a business running while you replace what it stands on. These days, as ERP Domain Lead, most of my work is architecture, regulatory compliance, and the quieter job of making sure systems stay honest under audit and under real-world pressure.</p>
+    <p>My background is in backend development, mainly PHP and Node.js, with frameworks like Symfony and NestJS, and designing REST and OpenAPI-specified services. I’ve got hands-on DevOps experience with Docker, AWS, and containerisation, I’ve worked in Scrum and Agile teams with Jira and Asana, and I keep enough frontend knowledge (HTML5/CSS3, JavaScript, Vue.js) to stay honest about what I’m asking frontend engineers to build. Lately I’ve been spending more time in Python and genuinely enjoying it, and I’m increasingly pulled toward AI and agentic systems, not as a buzzword, but because they’re changing how I think about architecture itself.</p>
+  </div>
+</section>
 
-<p>Technology Enthusiast, Backend Developer, and DevOps with the main focus on PHP/NodeJS over MVC frameworks like Symfony/NestJS but not limited.</p>
+<section class="section section--sage" aria-labelledby="experience-title">
+  <div class="wrap wrap--split">
+    <div>
+      <p class="eyebrow">Professional experience</p>
+      <h2 id="experience-title" class="h-serif">Where I’ve worked and what I’ve worked on</h2>
+    </div>
+    <div class="prose">
+      <p>You can find my full professional history on <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" rel="me noopener">LinkedIn</a>, and the things I build and share on <a href="https://github.com/{{ site.github_username }}" rel="me noopener">GitHub</a>.</p>
+      <p>Most of my work has lived at the intersection of commerce and finance systems. I’ve led platform migrations serving customers across more than a dozen countries, rebuilt the backbone connecting e-commerce and ERP systems to dozens of external partners, and spent a lot of hours in rooms where the real question wasn’t “can we build this” but “can we prove it’s compliant before the deadline.” The common thread across all of it: systems that have to be fast, correct, and able to survive an audit, usually all three at once, and teams that have to coordinate across more boundaries than any org chart admits to.</p>
+    </div>
+  </div>
+</section>
 
-<p>REST/Open API specification design and implementation.</p>
+<section class="section" aria-labelledby="human-title">
+  <div class="wrap about-preview">
+    <img class="about-photo" src="/img/bg-about.webp" alt="A folded map with a notebook, pencil, camera and backpack laid out for a trip" width="1900" height="1500" loading="lazy" decoding="async">
+    <div class="prose">
+      <h2 id="human-title" class="h-serif">Away from the keyboard</h2>
+      <p>I’m a fan of DIY, cycling, and camping, with a deep interest in travelling and reading. None of it is really an escape from engineering, it’s more that patience, curiosity, and knowing when to stop overthinking something turn out to matter in both places.</p>
+      <ul class="taglist" aria-label="Interests">
+        {% for i in site.data.mentoring.interests %}<li>{{ i }}</li>{% endfor %}
+      </ul>
+      <p>If you’d like to see what I’ve been reading, have a look at my <a href="/recommended-books">recommended books</a>.</p>
+    </div>
+  </div>
+</section>
 
-<p>DevOps with hands-on experience on Docker, AWS, Virtualization, and Containerization.</p>
-
-<p>Experience in Scrum and Agile with tools like Asana, Jira, and Trello.</p>
-
-<p>Also knowledge on frontend skills like HTML5/CSS3, SASS, JavaScript, jQuery, Vue.js</p>
-
-<p>Python lover and a big fan. ML enthusiast.</p>
-
-<p>Fan of DIY, cycling, and camping with interest in travel and reading.</p>
+{% include cta-band.html %}

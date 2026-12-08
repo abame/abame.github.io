@@ -1,0 +1,28 @@
+<section class="section" aria-labelledby="approach-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">How mentoring works</p>
+      <h2 id="approach-title" class="h-serif">Different people. Different challenges. One shared goal: growth.</h2>
+      <p class="lead">I offer two types of mentoring.</p>
+    </header>
+
+    <div class="cards cards--2">
+      {% for f in site.data.mentoring.formats %}
+      <article class="card card--format">
+        <p class="mono">{{ f.kicker }}</p>
+        <h3 class="h-serif card__title">{{ f.title }}</h3>
+        <p class="card__text">{{ f.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="steps">
+      <h3 class="steps__title">The way I approach a conversation</h3>
+      <ol class="steps__list">
+        {% for s in site.data.mentoring.steps %}
+        <li><span class="steps__n" aria-hidden="true">{{ forloop.index }}</span><span>{{ s }}</span></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>

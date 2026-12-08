@@ -1,48 +1,42 @@
 ---
-layout: page
-title: Posts
-background: '/img/bg-post.png'
+layout: default
+title: Writing
+seo_title: "Writing | Albion Bame"
+description: "Thoughts, lessons and things I've learned along the way: engineering principles, technical leadership, career growth and personal reflections."
 ---
 
-{% for post in paginator.posts %}
+<header class="page-hero">
+  <div class="wrap wrap--narrow">
+    <p class="eyebrow">Writing</p>
+    <h1 class="display display--md">Thoughts, lessons and things I’ve learned along the way.</h1>
+    <p class="lead">Sharing experiences, engineering principles and reflections on the journey of becoming a better engineer and leader. <a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>.</p>
+  </div>
+</header>
 
-<article class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl | replace: '//', '/' }}">
-        <h2 class="post-title">{{ post.title }}</h2>
-        {% if post.subtitle %}
-            <p class="post-subtitle">{{ post.subtitle }}</p>
-        {% else %}
-            <p class="post-subtitle">{{ post.excerpt | strip_html | truncatewords: 15 }}</p>
-        {% endif %}
-    </a>
-    {% if post.subtitle %}
-    <p class="post-subtitle">{{ post.subtitle }}</p>
-    {% else %}
-    <p class="post-subtitle">{{ post.excerpt | strip_html | truncatewords: 15 }}</p>
+<section class="section section--tight">
+  <div class="wrap wrap--narrow">
+    <div class="post-list">
+      {% for post in paginator.posts %}
+        {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+
+    {% if paginator.total_pages > 1 %}
+    <nav class="pager" aria-label="Pagination">
+      {% if paginator.previous_page %}
+      <a class="btn btn--ghost" rel="prev" href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer<span class="d-none d-md-inline"> posts</span></a>
+      {% else %}<span></span>{% endif %}
+      <span class="pager__count">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+      {% if paginator.next_page %}
+      <a class="btn btn--ghost" rel="next" href="{{ paginator.next_page_path | relative_url }}">Older<span class="d-none d-md-inline"> posts</span> &rarr;</a>
+      {% else %}<span></span>{% endif %}
+    </nav>
     {% endif %}
-    <p class="post-meta">Posted on {{ post.date | date: '%B %d, %Y' }}</p>
-</article>
+  </div>
+</section>
 
-<hr>
-
-{% endfor %}
-
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
-
-<div class="clearfix">
-    {% if paginator.previous_page %}
-    <a class="btn btn-primary float-left"
-       href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr;
-        Newer<span class="d-none d-md-inline"> Posts</span></a>
-    {% endif %}
-
-    {% if paginator.next_page %}
-    <a class="btn btn-primary float-right"
-       href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older<span
-            class="d-none d-md-inline"> Posts</span> &rarr;</a>
-    {% endif %}
-
-</div>
-
-{% endif %}
+<section class="section section--sage section--tight" aria-label="Newsletter">
+  <div class="wrap wrap--narrow">
+    {% include mailchimp-subscribe.html %}
+  </div>
+</section>
