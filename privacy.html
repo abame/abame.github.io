@@ -8,15 +8,15 @@ description: "How albionba.me handles cookies, analytics, the contact form, the 
 ---
 
 <header class="page-hero">
-  <div class="wrap wrap--narrow">
+  <div class="wrap">
     <p class="eyebrow">Privacy</p>
     <h1 class="display display--md">Privacy policy</h1>
     <p class="lead">This page explains what happens to your data when you use albionba.me, in plain language.</p>
   </div>
 </header>
 
-<div class="page-body container">
-<div class="wrap--narrow prose">
+<section class="section section--tight">
+<div class="wrap prose">
 
 <h2>Who is responsible</h2>
 <p>This website, <a href="https://albionba.me/">albionba.me</a>, is a personal website run by {{ site.author_name }}, based in Frankfurt am Main, Germany. For any privacy question, or to exercise your rights, use the <a href="/contact/">contact form</a>{% if site.email %} or write to <a href="mailto:{{ site.email | encode_email }}">{{ site.email | encode_email }}</a>{% endif %}.</p>
@@ -60,4 +60,4 @@ description: "How albionba.me handles cookies, analytics, the contact form, the 
 <p>I will update this page if the site changes how it handles data. Last updated: December 2026.</p>
 
 </div>
-</div>
+</section>
