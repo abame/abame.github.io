@@ -5,13 +5,12 @@ __metadata:
   version: 8
   cacheKey: 10c0
 
-"@contentful/rich-text-html-renderer@npm:16.3.5":
-  version: 16.3.5
-  resolution: "@contentful/rich-text-html-renderer@npm:16.3.5"
+"@contentful/rich-text-html-renderer@npm:17.2.3":
+  version: 17.2.3
+  resolution: "@contentful/rich-text-html-renderer@npm:17.2.3"
   dependencies:
-    "@contentful/rich-text-types": "npm:^16.3.5"
-    escape-html: "npm:^1.0.3"
-  checksum: 10c0/26b85e1c02b70ce7b40aa3336c56cd99ef7b59e2608e2e77f9c0ce4305abc74570308e39d67fbbd9e7ecb1dcbb8769c15038c3c4b3bff245a7e8c3c8c3ad1c71
+    "@contentful/rich-text-types": "npm:^17.2.7"
+  checksum: 10c0/8ee18c6b5d6cc05fd011b4bf2279045ac1d345cd2e1eec93c1c0286c79561abc6fa51a9bf954229fd5e412ffc0a9ed8ae07259d7f29da220afed8343669e1900
   languageName: node
   linkType: hard
 
@@ -22,10 +21,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@contentful/rich-text-types@npm:^16.3.5":
-  version: 16.3.5
-  resolution: "@contentful/rich-text-types@npm:16.3.5"
-  checksum: 10c0/a6f9739f0e128323450c12a616e850e674c5153bdfbf1e8d9541355cc6ade241a3af6b119b30811b9d8288ba593b26b9d4500d8956906a99a8bab4ab224dbbd0
+"@contentful/rich-text-types@npm:^17.2.7":
+  version: 17.2.7
+  resolution: "@contentful/rich-text-types@npm:17.2.7"
+  checksum: 10c0/fddf495bb3d16cbf18a8ce41572351de08602398d4d292698b432528d8a2b19d6e08b2cded671aab49605be3b3bfed3bb286260d56c3207c08446b31a6a849b3
   languageName: node
   linkType: hard
 
@@ -266,13 +265,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"escape-html@npm:^1.0.3":
-  version: 1.0.3
-  resolution: "escape-html@npm:1.0.3"
-  checksum: 10c0/524c739d776b36c3d29fa08a22e03e8824e3b2fd57500e5e44ecf3cc4707c34c60f9ca0781c0e33d191f2991161504c295e98f68c78fe7baa6e57081ec6ac0a3
-  languageName: node
-  linkType: hard
-
 "fast-copy@npm:^2.1.7":
   version: 2.1.7
   resolution: "fast-copy@npm:2.1.7"
@@ -355,7 +347,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "generate-files@workspace:."
   dependencies:
-    "@contentful/rich-text-html-renderer": "npm:16.3.5"
+    "@contentful/rich-text-html-renderer": "npm:17.2.3"
     "@types/node-fetch": "npm:2.6.11"
     "@types/nunjucks": "npm:3.2.6"
     contentful: "npm:10.8.6"
