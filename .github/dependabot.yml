@@ -5,3 +5,15 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+
+  # Ruby gems (local builds)
+  - package-ecosystem: "bundler"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  # Node packages for the Contentful generation scripts
+  - package-ecosystem: "npm"
+    directory: "/generate-files"
+    schedule:
+      interval: "weekly"
