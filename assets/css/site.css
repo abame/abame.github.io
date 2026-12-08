@@ -118,7 +118,7 @@ body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weigh
 }
 .site-header__inner { max-width: 72rem; margin: 0 auto; padding: .75rem var(--gutter); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none !important; color: var(--charcoal) !important; }
-.brand__mark { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--forest); color: var(--white); font: 600 .8rem var(--font-mono); letter-spacing: .02em; }
+.brand__mark { display: block; width: 2.4rem; height: 2.4rem; flex: none; }
 .brand__name { font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; }
 
 .nav-toggle { display: inline-flex; align-items: center; gap: .6rem; background: none; border: 1.5px solid var(--line); border-radius: var(--radius); padding: .45rem .8rem; font: 500 .9rem var(--font-sans); color: var(--charcoal); cursor: pointer; }
@@ -136,6 +136,7 @@ body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weigh
 .site-nav__cta { width: 100%; }
 /* no-JS fallback: show the nav */
 .no-js .site-nav { display: block; }
+.no-js .nav-toggle { display: none; }
 
 @media (min-width: 860px) {
   .nav-toggle { display: none; }
@@ -288,3 +289,7 @@ body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weigh
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Comments (Disqus loads only on request) */
+.comments { margin-top: 2.5rem; padding: 1.25rem 1.5rem; background: var(--sage); border-radius: var(--radius); }
+.comments__note { margin: 0 0 1rem; font-size: .9375rem; }
