@@ -6,6 +6,10 @@ generate-files/node_modules
 generate-files/.env
 !_*/.gitkeep
 _*/*
+# Source folders that are hand-written (generated files in them stay ignored below)
+!_includes/*
+!_layouts/*
+!_data/*
 /recommended-books.html
 _includes/navbar.html
 vendor

@@ -1,5 +1,8 @@
 ---
 layout: default
+permalink: /contact/
+redirect_from:
+  - /contact.html
 title: Contact
 seo_title: "Contact Albion Bame | Start a Mentoring Conversation"
 description: "Thinking about your next career move, navigating a technical challenge or looking for another perspective? Get in touch with Albion Bame."
@@ -25,6 +28,17 @@ description: "Thinking about your next career move, navigating a technical chall
         <label for="email">Email address</label>
         <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
         <p class="field__error" id="email-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="topic">What would you like to talk about? <span class="field__hint">Optional</span></label>
+        <select id="topic" name="topic">
+          <option value="">Choose a topic</option>
+          <option>Career development</option>
+          <option>Engineering craft</option>
+          <option>Technical leadership</option>
+          <option>Architecture and system design</option>
+          <option>General conversation</option>
+        </select>
       </div>
       <div class="field">
         <label for="message">Message</label>

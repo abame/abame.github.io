@@ -27,7 +27,7 @@ $(async function () {
     const createdAt = new Date(article[0].sys.createdAt);
     const month = createdAt.toLocaleString('default', { month: 'long' });
     const headerBackgroundImageId = article[0].fields.headerBackgroundImage?.sys.id;
-    $(".masthead .page-heading > h1").remove();
+    $(".page-hero h1").remove();
     //$("div.page-heading > h1").html(article[0].fields.title);
     $(".page-title div.page-heading").append(`
         <h1>
@@ -62,15 +62,5 @@ $(async function () {
         $('header.masthead').css('background', `url('${headerBackgroundImage.fields.file.url.replace('//', 'https://')}') 0% 0% / 100% 100% no-repeat`);
     }
     hljs.highlightAll();
-});
-
-$(document).on("click", "div.head" , function() {
-    $(this).toggleClass('active');
-    $(this).parent().find('.arrow').toggleClass('arrow-animate');
-    $(this).parent().find('.content').slideToggle(280);
-});
-
-$(document).on("click", "a.showAnswer" , function() {
-    $(this).parent().nextAll("div.customInfobox").first().slideToggle(280);
 });
 hljs.highlightAll();

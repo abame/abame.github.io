@@ -4,8 +4,9 @@ layout: default
 
 <article class="article" itemscope itemtype="https://schema.org/BlogPosting">
   <header class="article__head wrap wrap--narrow">
-    {%- assign cat = page.categories | first %}
-    <p class="eyebrow">{% if cat %}{{ cat }} · {% endif -%}<time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%B %-d, %Y' }}</time></p>
+    {%- capture cat %}{% include post-category.html post=page %}{% endcapture -%}
+    {%- capture minutes %}{% include reading-time.html post=page %}{% endcapture %}
+    <p class="eyebrow">{% if cat != blank %}{{ cat }} · {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%B %-d, %Y' }}</time>{% if minutes != blank %} · {{ minutes }}{% endif %}</p>
     <h1 class="display display--md" itemprop="headline">{{ page.title }}</h1>
   </header>
 
@@ -30,16 +31,16 @@ layout: default
 
     <nav class="pager" aria-label="More articles">
       {% if page.previous.url %}
-      <a class="btn btn--ghost" href="{{ page.previous.url | relative_url }}" title="{{ page.previous.title }}">&larr; Previous<span class="d-none d-md-inline"> post</span></a>
+      <a class="btn btn--ghost" href="{{ page.previous.url | relative_url }}" title="{{ page.previous.title }}">&larr; Previous<span class="hide-sm"> post</span></a>
       {% endif %}
       {% if page.next.url %}
-      <a class="btn btn--ghost" href="{{ page.next.url | relative_url }}" title="{{ page.next.title }}">Next<span class="d-none d-md-inline"> post</span> &rarr;</a>
+      <a class="btn btn--ghost" href="{{ page.next.url | relative_url }}" title="{{ page.next.title }}">Next<span class="hide-sm"> post</span> &rarr;</a>
       {% endif %}
     </nav>
 
     <aside class="inline-cta">
       <p class="h-serif">Thinking about your own next step?</p>
-      <p>I’m always happy to talk engineering and careers. <a href="/contact">Let’s start a conversation</a>.</p>
+      <p>I’m always happy to talk engineering and careers. <a href="/contact/">Let’s start a conversation</a>.</p>
     </aside>
 
     <div id="disqus_thread"></div>

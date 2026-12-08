@@ -1,0 +1,12 @@
+{%- comment -%}
+  Portrait with a safe fallback. Params: variant ("square" for a 1:1 crop), eager (true for above the fold).
+  If site.portrait is empty or the file is not in the build, a monogram panel is rendered instead of a broken image.
+{%- endcomment -%}
+{%- assign portrait_file = site.static_files | where: "path", site.portrait | first -%}
+<figure class="portrait{% if include.variant %} portrait--{{ include.variant }}{% endif %}{% unless portrait_file %} portrait--empty{% endunless %}">
+  {%- if portrait_file %}
+  <img src="{{ site.portrait | relative_url }}" alt="{{ site.portrait_alt }}" width="864" height="1152"{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+  {%- else %}
+  <span class="portrait__monogram" aria-hidden="true">AB</span>
+  {%- endif %}
+</figure>
