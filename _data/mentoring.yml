@@ -1,0 +1,79 @@
+# Content for the mentoring-oriented pages. Edit here, not in the includes.
+
+journeys:
+  - id: senior
+    label: "Growing into senior"
+    number: "01"
+    description: "Build confidence, ownership, technical depth and independence."
+    topics:
+      - Engineering craft
+      - Problem-solving
+      - Technical ownership
+      - Autonomy
+      - Software design
+  - id: beyond
+    label: "Growing beyond senior"
+    number: "02"
+    description: "Develop architectural judgement, influence and technical strategy."
+    topics:
+      - System architecture
+      - Technical strategy
+      - Cross-team influence
+      - Engineering excellence
+      - Staff and Principal Engineer development
+  - id: leader
+    label: "Growing as a technical leader"
+    number: "03"
+    description: "Improve communication, decision-making and the ability to help others succeed."
+    topics:
+      - Technical leadership
+      - Communication
+      - Mentoring others
+      - Influence without authority
+      - Decision-making
+
+topics:
+  - icon: code
+    title: "Engineering craft"
+    text: "Software design, architecture, code quality, engineering practices and problem-solving."
+  - icon: compass
+    title: "Technical leadership"
+    text: "Influence, ownership, technical direction, communication and decision-making."
+  - icon: path
+    title: "Career development"
+    text: "Career progression, role transitions, professional development and navigating senior engineering responsibilities."
+  - icon: people
+    title: "Engineering culture"
+    text: "Collaboration, feedback, knowledge sharing and helping engineering teams grow."
+
+formats:
+  - id: open
+    kicker: "Flexible · informal"
+    title: "Open conversations"
+    text: "Sometimes you just need another perspective. A place to discuss a challenge, explore an idea or talk through a career decision."
+  - id: ongoing
+    kicker: "Structured · goal-oriented"
+    title: "Ongoing mentoring"
+    text: "For those who want continuity, we can establish goals, revisit progress and work through specific development areas together."
+
+steps:
+  - "Listen and understand."
+  - "Explore challenges and ambitions."
+  - "Share experiences and perspectives."
+  - "Challenge assumptions."
+  - "Identify practical next steps."
+
+# Categories used to label articles. Set `categories: [Career growth]` (or `category:`)
+# in a post's front matter and it is shown on the cards.
+post_categories:
+  - Engineering principles
+  - Technical leadership
+  - Career growth
+  - Personal reflections
+
+interests:
+  - DIY
+  - Cycling
+  - Camping
+  - Travelling
+  - Reading

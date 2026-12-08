@@ -2,80 +2,55 @@
 layout: default
 ---
 
-<!-- Page Header -->
-{% if page.background %}
-<header class="masthead" style="background-image: url('{{ page.background }}')">
-  {% else %}
-  <header class="masthead">
-    {% endif %}
-    <div class="overlay"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-md-10 mx-auto">
-          <div class="post-heading">
-            <h1 style="text-transform: capitalize">{{ page.title }}</h1>
-            <span class="meta">Posted on {{ page.date | date: '%B %d, %Y' }}</span>
-          </div>
-        </div>
-      </div>
-    </div>
+<article class="article" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="article__head wrap wrap--narrow">
+    {%- assign cat = page.categories | first %}
+    <p class="eyebrow">{% if cat %}{{ cat }} · {% endif -%}<time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%B %-d, %Y' }}</time></p>
+    <h1 class="display display--md" itemprop="headline">{{ page.title }}</h1>
   </header>
 
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 col-md-10 mx-auto">
-
-      <a href="https://www.linkedin.com/shareArticle?url={{ site.url }}{{ page.url }}&title={{ page.title }}" target="_blank">
-        <img alt="Share on LinkedIn" src="/img/in-share.webp" style="padding-top: 0.5rem;width: 4rem;">
-      </a>
-      <div class="fb-share-button" data-href="{{ site.url }}{{ page.url }}" data-layout="button" data-size="small">
-        <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={{ site.url }}{{ page.url }}" class="fb-xfbml-parse-ignore">
-          Share
-        </a>
-      </div>
-      <script id="diffblog-plugin-script" async="false" src="https://diff.blog/static/js/diffblog_plugin_v1.js"></script> 
-      <script>
-          document.getElementById("diffblog-plugin-script").addEventListener("load", function () {
-              DiffBlog("t76rbz6mopfotgrmpr1lhjhmw4h1092b11rl0t36y40q0h2ruo");
-          });
-      </script>
-
-        {{ content }}
-
-        <hr>
-
-        <div class="clearfix">
-
-          {% if page.previous.url %}
-          <a class="btn btn-primary float-left" href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{ page.previous.title }}">&larr; Previous<span class="d-none d-md-inline">
-              Post</span></a>
-          {% endif %}
-          {% if page.next.url %}
-          <a class="btn btn-primary float-right" href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{ page.next.title }}">Next<span class="d-none d-md-inline">
-              Post</span> &rarr;</a>
-          {% endif %}
-
-        </div>
-
-        <div id="disqus_thread"></div>
-        <script>
-            /**
-            *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-            *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-            /*
-            var disqus_config = function () {
-            this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-            this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-            };
-            */
-            (function() { // DON'T EDIT BELOW THIS LINE
-            var d = document, s = d.createElement('script');
-            s.src = 'https://albionbame.disqus.com/embed.js';
-            s.setAttribute('data-timestamp', +new Date());
-            (d.head || d.body).appendChild(s);
-            })();
-        </script>
-        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-      </div>
-    </div>
+  {% if page.background and page.background != '/img/bg-post.png' %}
+  <div class="wrap wrap--wide">
+    <img class="article__cover" src="{{ page.background | relative_url }}" alt="" width="1200" height="630" decoding="async">
   </div>
+  {% endif %}
+
+  <div class="article__body wrap wrap--narrow prose" itemprop="articleBody">
+    <p class="share">
+      <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ site.url }}{{ page.url }}&title={{ page.title | url_encode }}" target="_blank" rel="noopener">Share on LinkedIn</a>
+    </p>
+    <script id="diffblog-plugin-script" async="false" src="https://diff.blog/static/js/diffblog_plugin_v1.js"></script>
+    <script>
+      document.getElementById("diffblog-plugin-script").addEventListener("load", function () {
+        DiffBlog("t76rbz6mopfotgrmpr1lhjhmw4h1092b11rl0t36y40q0h2ruo");
+      });
+    </script>
+
+    {{ content }}
+
+    <nav class="pager" aria-label="More articles">
+      {% if page.previous.url %}
+      <a class="btn btn--ghost" href="{{ page.previous.url | relative_url }}" title="{{ page.previous.title }}">&larr; Previous<span class="d-none d-md-inline"> post</span></a>
+      {% endif %}
+      {% if page.next.url %}
+      <a class="btn btn--ghost" href="{{ page.next.url | relative_url }}" title="{{ page.next.title }}">Next<span class="d-none d-md-inline"> post</span> &rarr;</a>
+      {% endif %}
+    </nav>
+
+    <aside class="inline-cta">
+      <p class="h-serif">Thinking about your own next step?</p>
+      <p>I’m always happy to talk engineering and careers. <a href="/contact">Let’s start a conversation</a>.</p>
+    </aside>
+
+    <div id="disqus_thread"></div>
+    <script>
+      (function() {
+        var d = document, s = d.createElement('script');
+        s.src = 'https://albionbame.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+      })();
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+  </div>
+</article>

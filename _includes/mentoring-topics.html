@@ -1,0 +1,17 @@
+<section class="section section--sage" aria-labelledby="topics-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">Mentoring topics</p>
+      <h2 id="topics-title" class="h-serif">Real engineering challenges. Meaningful conversations.</h2>
+    </header>
+    <div class="cards cards--4">
+      {% for t in site.data.mentoring.topics %}
+      <article class="card card--plain">
+        <span class="card__icon">{% include icon.html name=t.icon %}</span>
+        <h3 class="card__title card__title--sans">{{ t.title }}</h3>
+        <p class="card__text">{{ t.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

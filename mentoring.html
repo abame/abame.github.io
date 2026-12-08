@@ -1,0 +1,77 @@
+---
+layout: default
+title: Mentoring
+seo_title: "Engineering Mentoring | Albion Bame"
+description: "Mentoring for software engineers growing into senior, beyond senior, or into technical leadership: open conversations and ongoing mentoring with Albion Bame."
+---
+
+<header class="page-hero">
+  <div class="wrap wrap--narrow">
+    <p class="eyebrow">Mentoring</p>
+    <h1 class="display display--md">A conversation about your engineering journey.</h1>
+    <p class="lead">Mentoring is a space to think out loud with someone who has walked parts of the road before. No curriculum, no pitch. Just an honest conversation about the challenge in front of you.</p>
+  </div>
+</header>
+
+<section class="section section--tight" aria-labelledby="for-title">
+  <div class="wrap wrap--narrow prose">
+    <h2 id="for-title" class="h-serif">Who mentoring is for</h2>
+    <p>For software engineers at different points in their careers: moving from mid-level to senior, stepping into Staff and Principal responsibilities, or growing as a technical leader. You don’t need to have it all figured out. Often the most useful conversations start with “I’m not sure what my next step is.”</p>
+  </div>
+</section>
+
+{% include mentoring-journeys.html %}
+{% include mentoring-topics.html %}
+
+<section class="section" aria-labelledby="formats-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">Two ways to work together</p>
+      <h2 id="formats-title" class="h-serif">Informal when you need it. Structured when you want it.</h2>
+    </header>
+    <div class="cards cards--2">
+      {% for f in site.data.mentoring.formats %}
+      <article class="card card--format">
+        <p class="mono">{{ f.kicker }}</p>
+        <h3 class="h-serif card__title">{{ f.title }}</h3>
+        <p class="card__text">{{ f.text }}</p>
+        {% if f.id == 'open' %}
+        <p class="card__text">Come with a question, a decision or just a half-formed thought. There’s no preparation required and no commitment beyond the conversation itself.</p>
+        {% else %}
+        <p class="card__text">We agree on what you want to work towards, check in regularly, and adjust as your situation changes.</p>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--ivory-2" aria-labelledby="philosophy-title">
+  <div class="wrap wrap--split">
+    <div>
+      <p class="eyebrow">My philosophy</p>
+      <h2 id="philosophy-title" class="h-serif">Great engineering is about more than writing code.</h2>
+    </div>
+    <div class="prose">
+      <p>I believe growth comes from developing judgement, communicating clearly, making thoughtful decisions and learning from others. So I try to ask better questions rather than hand out answers, share experience as perspective rather than prescription, and help you find the approach that fits you.</p>
+      <p>I’ll listen, challenge assumptions where it helps, and always aim to leave you with something practical to try next.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="expect-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">What to expect</p>
+      <h2 id="expect-title" class="h-serif">What a mentoring conversation looks like.</h2>
+    </header>
+    <ol class="steps__list steps__list--wide">
+      {% for s in site.data.mentoring.steps %}
+      <li><span class="steps__n" aria-hidden="true">{{ forloop.index }}</span><span>{{ s }}</span></li>
+      {% endfor %}
+    </ol>
+    <p class="note">You set the agenda. We talk about what matters to you, and you leave with a clearer view of your next step.</p>
+  </div>
+</section>
+
+{% include cta-band.html %}

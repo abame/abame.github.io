@@ -1,23 +1,16 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 {% include head.html %}
 
-<body>
-  <div id="fb-root"></div>
-  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v15.0" nonce="cRTj5RF2"></script>
+<body class="layout-{{ page.layout }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include site-header.html %}
 
-  {% include navbar.html %}
-
-  {{ content }}
-
-  {% include footer.html %}
-
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include site-footer.html %}
   {% include scripts.html %}
-
   {% include google-analytics.html %}
-
 </body>
-
 </html>

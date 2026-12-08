@@ -1,0 +1,22 @@
+<section class="section" aria-labelledby="journeys-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">Who I help</p>
+      <h2 id="journeys-title" class="h-serif">Wherever you are in your engineering journey.</h2>
+      {% if include.intro %}<p class="lead">{{ include.intro }}</p>{% endif %}
+    </header>
+    <div class="cards cards--3">
+      {% for j in site.data.mentoring.journeys %}
+      <article class="card card--{{ j.id }}">
+        <p class="card__num" aria-hidden="true">{{ j.number }}</p>
+        <h3 class="h-serif card__title">{{ j.label }}</h3>
+        <p class="card__text">{{ j.description }}</p>
+        <ul class="taglist">
+          {% for t in j.topics %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="note">These are entry points, not programmes. Come with whichever challenge is on your mind.</p>
+  </div>
+</section>
