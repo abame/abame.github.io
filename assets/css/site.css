@@ -26,6 +26,7 @@
 }
 
 /* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -41,6 +42,15 @@ body p { margin: 0 0 1.1em; line-height: inherit; }
 body a { color: var(--forest); text-underline-offset: .2em; }
 body a:hover { color: var(--forest-dark); }
 img { max-width: 100%; height: auto; }
+.modern :is(ul, ol) { padding-left: 1.25rem; margin: 0 0 1.1em; }
+.modern hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.modern blockquote { border-left: 3px solid var(--forest); margin: 1.5rem 0; padding: .25rem 1.25rem; color: var(--muted); }
+.modern table { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem; }
+.modern :is(th, td) { padding: .5rem .75rem; border-bottom: 1px solid var(--line); text-align: left; }
+.modern :is(code, pre) { font-family: var(--font-mono); font-size: .9em; }
+.modern pre { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin: 0 0 1.5rem; }
+.hide-sm { display: none; }
+@media (min-width: 768px) { .hide-sm { display: inline; } }
 :focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; border-radius: 2px; }
 .btn--primary:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 3px; }
 .cta-band :focus-visible { outline-color: var(--white); }
@@ -51,7 +61,7 @@ img { max-width: 100%; height: auto; }
 }
 .skip-link:focus { top: 1rem; }
 
-main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weight: 600; color: var(--charcoal); margin: 0; }
+body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weight: 600; color: var(--charcoal); margin: 0; }
 .display, .h-serif, .post-card__title { font-family: var(--font-serif) !important; font-weight: 500 !important; letter-spacing: -.01em; }
 .display { font-size: clamp(2.4rem, 7vw, 4.25rem); line-height: 1.08; margin-bottom: 1.25rem !important; }
 .display--md { font-size: clamp(2rem, 5vw, 3.2rem); }
@@ -141,14 +151,12 @@ main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weight: 600; colo
 .page-hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
 .hero__grid { display: grid; gap: 2.5rem; align-items: center; }
 .hero__text .lead { margin-bottom: 1rem; }
-.portrait { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--ivory-2); border: 1px solid var(--line); aspect-ratio: 3 / 4; max-width: 26rem; width: 100%; }
+.portrait { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--sage); border: 1px solid transparent; aspect-ratio: 3 / 4; max-width: 26rem; width: 100%; }
 .portrait--square { aspect-ratio: 1 / 1; max-width: 22rem; }
-.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
-/* The studio wall is pure white; multiply it into the warm page tone so the photo sits in the design. */
-.portrait:not(.portrait--placeholder) img { mix-blend-mode: multiply; }
-.portrait:not(.portrait--placeholder) { background: var(--sage); border-color: transparent; }
-.portrait:not(.portrait--placeholder) img { filter: sepia(.08) saturate(.95); }
-.portrait--placeholder::after { content: "Placeholder portrait"; position: absolute; left: .75rem; bottom: .75rem; background: var(--white); color: var(--charcoal); font: 500 .7rem var(--font-mono); padding: .25rem .5rem; border-radius: 3px; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; mix-blend-mode: multiply; filter: sepia(.08) saturate(.95); }
+/* The studio wall is pure white; multiply it into the sage panel so the photo sits in the palette. */
+.portrait--empty { display: grid; place-items: center; }
+.portrait__monogram { font: 500 clamp(3rem, 10vw, 5rem) var(--font-serif); color: var(--forest); }
 
 @media (min-width: 860px) {
   .hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: 4rem; }
@@ -229,6 +237,7 @@ main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weight: 600; colo
 
 /* generated legacy pages (learning paths, books, medium, journals, skills) */
 .page-body { padding-bottom: var(--space-section); }
+.page-body, .article__body { overflow-wrap: anywhere; }
 .page-body.container { max-width: 72rem; padding-left: var(--gutter); padding-right: var(--gutter); }
 .page-body--full { padding-left: var(--gutter); padding-right: var(--gutter); }
 .learning-path-wrap { padding-top: 2.5rem; padding-bottom: var(--space-section); }
@@ -259,8 +268,10 @@ main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weight: 600; colo
 /* ---------- Contact form ---------- */
 .form { display: grid; gap: 1.25rem; }
 .field label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .4rem; }
-.field input, .field textarea { width: 100%; font: inherit; color: var(--charcoal); background: var(--white); border: 1.5px solid rgba(38,43,41,.4); border-radius: var(--radius); padding: .75rem .9rem; }
-.field input:focus, .field textarea:focus { outline: 3px solid rgba(53,77,60,.35); border-color: var(--forest); }
+.field__hint { font-weight: 400; color: var(--muted); font-size: .85rem; margin-left: .35rem; }
+.field :is(input, textarea, select) { width: 100%; font: inherit; color: var(--charcoal); background: var(--white); border: 1.5px solid rgba(38,43,41,.4); border-radius: var(--radius); padding: .75rem .9rem; }
+.field :is(input, textarea, select):focus { outline: 3px solid rgba(53,77,60,.35); border-color: var(--forest); }
+.field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--charcoal) 50%), linear-gradient(135deg, var(--charcoal) 50%, transparent 50%); background-position: calc(100% - 1.3rem) 55%, calc(100% - .95rem) 55%; background-size: .35rem .35rem; background-repeat: no-repeat; padding-right: 2.5rem !important; }
 .field [aria-invalid="true"] { border-color: #A42A1F; }
 .field__error { color: #A42A1F; font-size: .875rem; margin: .35rem 0 0 !important; min-height: 0; }
 .form__status:empty { display: none; }

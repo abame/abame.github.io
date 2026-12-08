@@ -1,8 +1,6 @@
 <section class="section section--ivory-2" aria-labelledby="about-title">
   <div class="wrap about-preview">
-    <figure class="portrait portrait--square{% if site.portrait_placeholder %} portrait--placeholder{% endif %}">
-      <img src="{{ site.portrait | relative_url }}" alt="{{ site.portrait_alt }}" width="864" height="1152" loading="lazy" decoding="async">
-    </figure>
+    {% include portrait.html variant="square" %}
     <div>
       <p class="eyebrow">About Albion</p>
       <h2 id="about-title" class="h-serif">An engineer first. A mentor by choice.</h2>
@@ -12,7 +10,7 @@
       <ul class="taglist" aria-label="Away from the keyboard">
         {% for i in site.data.mentoring.interests %}<li>{{ i }}</li>{% endfor %}
       </ul>
-      <p><a class="btn btn--primary" href="/about">Get to know me</a></p>
+      <p><a class="btn btn--primary" href="/about/">Get to know me</a></p>
     </div>
   </div>
 </section>

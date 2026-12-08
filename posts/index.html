@@ -1,5 +1,6 @@
 ---
 layout: default
+newsletter: true
 title: Writing
 seo_title: "Writing | Albion Bame"
 description: "Thoughts, lessons and things I've learned along the way: engineering principles, technical leadership, career growth and personal reflections."
@@ -24,11 +25,11 @@ description: "Thoughts, lessons and things I've learned along the way: engineeri
     {% if paginator.total_pages > 1 %}
     <nav class="pager" aria-label="Pagination">
       {% if paginator.previous_page %}
-      <a class="btn btn--ghost" rel="prev" href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer<span class="d-none d-md-inline"> posts</span></a>
+      <a class="btn btn--ghost" rel="prev" href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer<span class="hide-sm"> posts</span></a>
       {% else %}<span></span>{% endif %}
       <span class="pager__count">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
       {% if paginator.next_page %}
-      <a class="btn btn--ghost" rel="next" href="{{ paginator.next_page_path | relative_url }}">Older<span class="d-none d-md-inline"> posts</span> &rarr;</a>
+      <a class="btn btn--ghost" rel="next" href="{{ paginator.next_page_path | relative_url }}">Older<span class="hide-sm"> posts</span> &rarr;</a>
       {% else %}<span></span>{% endif %}
     </nav>
     {% endif %}

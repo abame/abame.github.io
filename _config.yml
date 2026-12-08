@@ -20,13 +20,14 @@
 
 title: Albion Bame
 email: albionbame@gmail.com
-slogan: Engineering Mentoring & Technical Leadership
+tagline: "Engineering growth through shared experience"
+# Short identity line shown in the homepage hero
+identity: "Principal Software Engineer · Mentor · Lifelong Learner"
 description: >- # this means to ignore newlines until "baseurl:"
   I'm Albion Bame, a Principal Software Engineer passionate about mentoring software engineers, technical leadership, engineering growth and sharing experience.
-tagline: "Principal Software Engineer · Mentor · Lifelong Learner"
 author_name: "Albion Bame"
+# Path to a real portrait. If the file is missing or this is empty, a neutral monogram panel is shown instead.
 portrait: /img/albion-portrait.webp
-portrait_placeholder: false
 portrait_alt: "Portrait of Albion Bame"
 social_image: /img/social-share.png
 baseurl: "" # the subpath of your site, e.g. /blog
@@ -91,6 +92,7 @@ paginate_path: "/posts/page:num/"
 plugins:
   - jekyll-feed
   - jekyll-paginate
+  - jekyll-redirect-from
   - jekyll-sitemap ## Uncomment this line to silently generate a sitemaps.org compliant sitemap for your Jekyll site
 
 # Exclude from processing.

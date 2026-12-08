@@ -1,7 +1,10 @@
-{%- assign cat = include.post.categories | first -%}
+{%- capture cat %}{% include post-category.html post=include.post %}{% endcapture -%}
+{%- capture minutes %}{% include reading-time.html post=include.post %}{% endcapture -%}
 <article class="post-card">
-  {% if cat %}<p class="mono">{{ cat }}</p>{% endif %}
+  {%- if cat != blank %}
+  <p class="mono">{{ cat }}</p>
+  {%- endif %}
   <h3 class="post-card__title"><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h3>
   <p class="post-card__excerpt">{% if include.post.subtitle %}{{ include.post.subtitle }}{% else %}{{ include.post.excerpt | strip_html | normalize_whitespace | truncatewords: 24 }}{% endif %}</p>
-  <p class="post-card__meta"><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%B %-d, %Y' }}</time></p>
+  <p class="post-card__meta"><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%B %-d, %Y' }}</time>{% if minutes != blank %} · {{ minutes }}{% endif %}</p>
 </article>

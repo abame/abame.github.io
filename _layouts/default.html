@@ -1,11 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+{%- comment -%}
+  Feature flags so legacy theme assets only load where they are used:
+  legacy  = generated Contentful pages (learning paths, books, Medium, journals, skills, privacy) built on the Bootstrap theme
+  jquery  = legacy pages and pages with the Mailchimp form
+  hljs    = pages that contain code blocks, learning paths and the Contentful preview
+  icons   = pages that use Font Awesome (learning-path accordions, preview)
+{%- endcomment -%}
+{%- assign legacy = false -%}
+{%- if page.layout == 'page' or page.layout == 'page-full-width' or page.layout == 'learningPath' %}{% assign legacy = true %}{% endif -%}
+{%- assign jquery = legacy -%}
+{%- if page.newsletter %}{% assign jquery = true %}{% endif -%}
+{%- assign preview = false -%}
+{%- if page.url == '/preview.html' %}{% assign preview = true %}{% endif -%}
+{%- assign hljs = preview -%}
+{%- if page.layout == 'learningPath' or content contains '<pre' %}{% assign hljs = true %}{% endif -%}
+{%- assign icons = preview -%}
+{%- if page.layout == 'learningPath' %}{% assign icons = true %}{% endif -%}
 {% include head.html %}
-
-<body class="layout-{{ page.layout }}">
+<body class="layout-{{ page.layout }}{% unless legacy %} modern{% endunless %}">
   <a class="skip-link" href="#main">Skip to content</a>
   {% include site-header.html %}
-
   <main id="main">
     {{ content }}
   </main>

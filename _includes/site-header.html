@@ -17,11 +17,11 @@
     <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
       <ul class="site-nav__list">
         <li><a href="/"{%- if path == '/' or path == '/index.html' %} aria-current="page"{%- endif -%}>Home</a></li>
-        <li><a href="/mentoring"{%- if path contains '/mentoring' %} aria-current="page"{%- endif -%}>Mentoring</a></li>
-        <li><a href="/about"{%- if path contains '/about' %} aria-current="page"{%- endif -%}>About</a></li>
+        <li><a href="/mentoring/"{%- if path contains '/mentoring' %} aria-current="page"{%- endif -%}>Mentoring</a></li>
+        <li><a href="/about/"{%- if path contains '/about' %} aria-current="page"{%- endif -%}>About</a></li>
         <li><a href="/posts/"{%- if path contains '/posts' or path contains '/post/' %} aria-current="page"{%- endif -%}>Writing</a></li>
       </ul>
-      <a class="btn btn--primary btn--small site-nav__cta" href="/contact">Let’s talk</a>
+      <a class="btn btn--primary btn--small site-nav__cta" href="/contact/">Let’s talk</a>
     </nav>
   </div>
 </header>
