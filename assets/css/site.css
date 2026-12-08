@@ -136,6 +136,7 @@ body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weigh
 .site-nav__cta { width: 100%; }
 /* no-JS fallback: show the nav */
 .no-js .site-nav { display: block; }
+.no-js .nav-toggle { display: none; }
 
 @media (min-width: 860px) {
   .nav-toggle { display: none; }
@@ -288,3 +289,7 @@ body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weigh
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Comments (Disqus loads only on request) */
+.comments { margin-top: 2.5rem; padding: 1.25rem 1.5rem; background: var(--sage); border-radius: var(--radius); }
+.comments__note { margin: 0 0 1rem; font-size: .9375rem; }

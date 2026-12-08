@@ -47,6 +47,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="theme-color" content="#354D3C">
+    <script>document.documentElement.className=document.documentElement.className.replace("no-js","js");</script>
 
     <title>{{ seo_title | escape }}</title>
     <meta name="description" content="{{ seo_description | escape }}">
@@ -129,9 +130,9 @@
     </script>
     {%- endif %}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Lora:ital,wght@0,500;0,600;1,500&display=swap">
+    <link rel="preload" href="{{ '/assets/fonts/lora-500.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ '/assets/fonts/inter-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}">
     {%- if hljs %}
     <link rel="preload" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/default.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/default.min.css"></noscript>
