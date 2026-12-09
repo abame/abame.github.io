@@ -1,10 +1,9 @@
 import dotenv from "dotenv";
 dotenv.config();
-import contentful from 'contentful';
+import { createClient } from 'contentful';
 import nunjucks from 'nunjucks';
 
 const { configure } = nunjucks;
-const { createClient } = contentful;
 
 if(process.env.CONTENTFUL_SPACE_ID === undefined || process.env.CONTENTFUL_SECRET === undefined || process.env.PREVIEW_CONTENTFUL_SECRET === undefined) {
     throw new Error("Contentful space id or secret is missing");
