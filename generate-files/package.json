@@ -19,7 +19,7 @@
     "@contentful/rich-text-html-renderer": "17.2.3",
     "contentful": "10.8.6",
     "dotenv": "18.0.10",
-    "fs-extra": "11.2.0",
+    "fs-extra": "11.4.1",
     "moment": "2.31.0",
     "node-fetch": "3.3.2",
     "nunjucks": "3.2.4",
