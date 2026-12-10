@@ -37,6 +37,7 @@ client.getEntries({order: 'sys.createdAt', content_type: contentType})
                 seoDescription: entry.fields.seoDescription,
                 date: moment(date).format('YYYY-MM-DDTHH:mm:ssZZ'),
                 backgroundImage: image,
+                feedImage: image !== defaultImage ? image : undefined,
                 description: description,
                 metaDescription: stripHtml(description).result.substring(0, 160),
                 questionsAnswers: groupedQuestionsAnswers,

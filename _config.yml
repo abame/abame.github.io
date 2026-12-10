@@ -26,6 +26,9 @@ identity: "Principal Software Engineer · Mentor · Lifelong Learner"
 description: >- # this means to ignore newlines until "baseurl:"
   I'm Albion Bame, a Principal Software Engineer passionate about mentoring software engineers, technical leadership, engineering growth and sharing experience.
 author_name: "Albion Bame"
+# Used by jekyll-feed as the entry/feed author
+author:
+  name: "Albion Bame"
 # Path to a real portrait. If the file is missing or this is empty, a neutral monogram panel is shown instead.
 portrait: /img/albion-portrait.webp
 portrait_alt: "Portrait of Albion Bame"

@@ -4,6 +4,7 @@ date: "{{ date }}"
 {% if subtitle %}subtitle: {{ subtitle | dump }}
 {% endif %}{% if seoTitle %}seo_title: {{ seoTitle | dump }}
 {% endif %}{% if seoDescription %}description: {{ seoDescription | dump }}
+{% endif %}{% if feedImage %}image: {{ feedImage }}
 {% endif %}background: {{ backgroundImage }}
 ---
 
