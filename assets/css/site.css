@@ -228,6 +228,14 @@ body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weigh
 .article__cover { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); margin: 1rem 0 2rem; background: var(--sage); }
 .article__body { padding-bottom: var(--space-section); }
 .article__body, .page-body, .learning-path-wrap { font-size: 1.0625rem; }
+/* Lists in post bodies (Contentful renders <li><p>…</p></li>) */
+.article__body ul, .article__body ol { margin: 0 0 1.25em; padding-left: 2.5rem; }
+.article__body ul { list-style: disc outside; }
+.article__body ol { list-style: decimal outside; }
+.article__body li { margin: 0 0 .5em; padding-left: .25rem; line-height: 1.65; }
+.article__body li > p { margin: 0; padding: 0; line-height: inherit; }
+.article__body li::marker { color: var(--forest); }
+.article__body ul ul, .article__body ol ol, .article__body ul ol, .article__body ol ul { margin: .5em 0 0; }
 .article__body img, .page-body img { max-width: 100%; height: auto; border-radius: 4px; }
 .article__body :is(h2, h3) { font-family: var(--font-serif); font-weight: 500; margin: 2em 0 .6em; }
 .article__body pre { overflow-x: auto; }
