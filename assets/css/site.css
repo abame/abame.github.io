@@ -224,6 +224,7 @@ body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weigh
 .pager__count { font: 500 .8rem var(--font-mono); color: var(--muted); }
 
 .article__head { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+.article__subtitle { margin: 1rem 0 0; padding-left: .9rem; border-left: 3px solid var(--forest); font: italic 400 clamp(1.05rem, 2.2vw, 1.25rem)/1.5 var(--font-serif); color: var(--muted); }
 .article__cover { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); margin: 1rem 0 2rem; background: var(--sage); }
 .article__body { padding-bottom: var(--space-section); }
 .article__body, .page-body, .learning-path-wrap { font-size: 1.0625rem; }
@@ -231,6 +232,8 @@ body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weigh
 .article__body :is(h2, h3) { font-family: var(--font-serif); font-weight: 500; margin: 2em 0 .6em; }
 .article__body pre { overflow-x: auto; }
 .share { font-size: .9rem; margin-bottom: 1.5rem !important; }
+.share a { display: inline-block; line-height: 0; }
+.share img { display: block; height: auto; }
 .inline-cta { margin: 3rem 0; padding: 1.5rem; background: var(--sage); border-radius: var(--radius); }
 .inline-cta p:first-child { font-size: 1.25rem; margin-bottom: .4rem; }
 .inline-cta p:last-child { margin: 0; }

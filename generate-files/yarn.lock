@@ -24,7 +24,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@contentful/rich-text-types@npm:^17.2.7":
+"@contentful/rich-text-types@npm:^17.0.0, @contentful/rich-text-types@npm:^17.2.7":
   version: 17.2.7
   resolution: "@contentful/rich-text-types@npm:17.2.7"
   checksum: 10c0/fddf495bb3d16cbf18a8ce41572351de08602398d4d292698b432528d8a2b19d6e08b2cded671aab49605be3b3bfed3bb286260d56c3207c08446b31a6a849b3
@@ -178,6 +178,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"contentful-management@npm:12.21.1":
+  version: 12.21.1
+  resolution: "contentful-management@npm:12.21.1"
+  dependencies:
+    "@contentful/rich-text-types": "npm:^17.0.0"
+    axios: "npm:^1.15.0"
+    contentful-sdk-core: "npm:^10.0.0"
+    fast-copy: "npm:^4.0.0"
+    globals: "npm:^17.0.0"
+    process: "npm:^0.11.10"
+  checksum: 10c0/076f5ae05c30c6cfffe63d115c99787f19b9d71b81fbdae928c28b0306e04169611bae4c8fcbe5982b6d3a78167f8d02006c3416f2b7caf75908d526d7217e87
+  languageName: node
+  linkType: hard
+
 "contentful-resolve-response@npm:^2.0.0":
   version: 2.0.1
   resolution: "contentful-resolve-response@npm:2.0.1"
@@ -307,6 +321,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"fast-copy@npm:^4.0.0":
+  version: 4.3.4
+  resolution: "fast-copy@npm:4.3.4"
+  checksum: 10c0/5d706ac9058a5337df1b88b8548b6f20cd43890a0b92786871b52fde6b8ea8cf1cdbb5c0537d5da7fa3685519dbcdc203e6ea7a1a950d9d3f912f7d9b8147c25
+  languageName: node
+  linkType: hard
+
 "fetch-blob@npm:^3.1.2, fetch-blob@npm:^3.1.4":
   version: 3.2.0
   resolution: "fetch-blob@npm:3.2.0"
@@ -382,6 +403,7 @@ __metadata:
     "@types/node-fetch": "npm:2.6.13"
     "@types/nunjucks": "npm:3.2.6"
     contentful: "npm:11.12.10"
+    contentful-management: "npm:12.21.1"
     dotenv: "npm:18.0.10"
     fs-extra: "npm:11.4.1"
     moment: "npm:2.31.0"
@@ -426,6 +448,13 @@ __metadata:
     dunder-proto: "npm:^1.0.1"
     es-object-atoms: "npm:^1.0.0"
   checksum: 10c0/9224acb44603c5526955e83510b9da41baf6ae73f7398875fba50edc5e944223a89c4a72b070fcd78beb5f7bdda58ecb6294adc28f7acfc0da05f76a2399643c
+  languageName: node
+  linkType: hard
+
+"globals@npm:^17.0.0":
+  version: 17.15.0
+  resolution: "globals@npm:17.15.0"
+  checksum: 10c0/c1999d652518ee87f669ca409cfa136be56eba954a5a88be76c4612bd6aa482746c50a67389904da05e20ca00fe432233989c91fb7724fff3ac26ba4e06eb20e
   languageName: node
   linkType: hard
 
