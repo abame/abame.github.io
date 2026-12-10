@@ -1,7 +1,10 @@
 ---
 title: "{{ title }}"
 date: "{{ date }}"
-background: {{ backgroundImage }}
+{% if subtitle %}subtitle: {{ subtitle | dump }}
+{% endif %}{% if seoTitle %}seo_title: {{ seoTitle | dump }}
+{% endif %}{% if seoDescription %}description: {{ seoDescription | dump }}
+{% endif %}background: {{ backgroundImage }}
 ---
 
 <article class="post-preview">

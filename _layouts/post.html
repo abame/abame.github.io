@@ -8,6 +8,9 @@ layout: default
     {%- capture minutes %}{% include reading-time.html post=page %}{% endcapture %}
     <p class="eyebrow">{% if cat != blank %}{{ cat }} · {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%B %-d, %Y' }}</time>{% if minutes != blank %} · {{ minutes }}{% endif %}</p>
     <h1 class="display display--md" itemprop="headline">{{ page.title }}</h1>
+    {%- if page.subtitle %}
+    <p class="article__subtitle" itemprop="alternativeHeadline">{{ page.subtitle }}</p>
+    {%- endif %}
   </header>
 
   {% if page.background and page.background != '/img/bg-post.png' %}
@@ -18,14 +21,8 @@ layout: default
 
   <div class="article__body wrap wrap--narrow prose" itemprop="articleBody">
     <p class="share">
-      <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ site.url }}{{ page.url }}&title={{ page.title | url_encode }}" target="_blank" rel="noopener">Share on LinkedIn</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener noreferrer"><img src="{{ '/img/in-share.webp' | relative_url }}" alt="Share on LinkedIn" width="120" height="37" loading="lazy" decoding="async"></a>
     </p>
-    <script id="diffblog-plugin-script" async="false" src="https://diff.blog/static/js/diffblog_plugin_v1.js"></script>
-    <script>
-      document.getElementById("diffblog-plugin-script").addEventListener("load", function () {
-        DiffBlog("t76rbz6mopfotgrmpr1lhjhmw4h1092b11rl0t36y40q0h2ruo");
-      });
-    </script>
 
     {{ content }}
 

@@ -18,6 +18,7 @@
   "dependencies": {
     "@contentful/rich-text-html-renderer": "17.2.3",
     "contentful": "11.12.10",
+    "contentful-management": "12.21.1",
     "dotenv": "18.0.10",
     "fs-extra": "11.4.1",
     "moment": "2.31.0",
