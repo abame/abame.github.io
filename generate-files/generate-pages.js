@@ -30,12 +30,15 @@ client.getEntries({order: 'sys.createdAt', content_type: contentType})
             if (contentType === "blogPost" && entry.fields.publishedDate !== undefined) {
                 date = entry.fields.publishedDate;
             }
+            // parseZone keeps the offset stored in the CMS; plain moment() converts to the machine's
+            // timezone (UTC on CI), which shifts a date like 2024-02-06T00:00+01:00 to the 5th.
+            const published = moment.parseZone(date);
             const html = templateRenderer.render(`${toKebabCase(contentType)}.html`, { 
                 title: entry.fields.title,
                 subtitle: entry.fields.subtitle,
                 seoTitle: entry.fields.seoTitle,
                 seoDescription: entry.fields.seoDescription,
-                date: moment(date).format('YYYY-MM-DDTHH:mm:ssZZ'),
+                date: published.format('YYYY-MM-DDTHH:mm:ssZZ'),
                 backgroundImage: image,
                 feedImage: image !== defaultImage ? image : undefined,
                 description: description,
@@ -43,6 +46,6 @@ client.getEntries({order: 'sys.createdAt', content_type: contentType})
                 questionsAnswers: groupedQuestionsAnswers,
                 tags: entry.metadata.tags.map((tag) => capitalize(tag.sys.id.replace(/([a-z0-9])([A-Z])/g, '$1 $2'))).join(', ')
             });
-            outputFileSync(`../_${directory}/${date.split('T')[0]}-${toKebabCase(entry.fields.title)}.html`, html);
+            outputFileSync(`../_${directory}/${published.format('YYYY-MM-DD')}-${toKebabCase(entry.fields.title)}.html`, html);
         }
     });
