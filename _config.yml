@@ -33,6 +33,9 @@ author:
 portrait: /img/albion-portrait.webp
 portrait_alt: "Portrait of Albion Bame"
 social_image: /img/social-share.png
+# Post dates carry a +01:00/+02:00 offset; without this Jekyll renders them in the build machine's
+# timezone (UTC on GitHub Pages), which shows the day before.
+timezone: Europe/Berlin
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://albionba.me" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: albionbame
