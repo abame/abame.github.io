@@ -313,3 +313,25 @@ body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weigh
 /* Comments (Disqus loads only on request) */
 .comments { margin-top: 2.5rem; padding: 1.25rem 1.5rem; background: var(--sage); border-radius: var(--radius); }
 .comments__note { margin: 0 0 1rem; font-size: .9375rem; }
+
+/* ---------- Archive ---------- */
+.archive__tools { margin-bottom: 1.5rem; }
+.archive__label { display: block; font: 500 .8rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+.archive__input { width: 100%; padding: .8rem 1rem; font: 400 1rem var(--font-sans); color: var(--charcoal); background: var(--white); border: 1.5px solid var(--forest); border-radius: var(--radius); }
+.archive__input:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 2px; }
+.archive__count { margin: .5rem 0 0; font-size: .9rem; color: var(--muted); min-height: 1.4em; }
+.archive__years { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+.archive__years a { padding: .25rem .75rem; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; color: var(--forest); text-decoration: none; background: var(--white); }
+.archive__years a:hover { background: var(--sage); }
+.archive__year { margin-bottom: 2.5rem; scroll-margin-top: 5rem; }
+.archive__year-title { font: 500 1.6rem var(--font-serif); margin: 0 0 .75rem; padding: 0 0 .5rem; border-bottom: 1px solid var(--line); }
+.archive__year-count { font: 500 .8rem var(--font-mono); color: var(--muted); margin-left: .4rem; }
+.archive__list { list-style: none; margin: 0; padding: 0; }
+.archive__item { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.archive__item[hidden], .archive__year[hidden], .archive__empty[hidden], .archive__tools[hidden] { display: none; }
+.archive__date { font: 500 .85rem var(--font-mono); color: var(--muted); padding-top: .2rem; }
+.archive__link { font: 500 1.1rem/1.35 var(--font-serif); color: var(--forest); text-decoration: none; }
+.archive__link:hover { text-decoration: underline; }
+.archive__sub { margin: .25rem 0 0; font-size: .92rem; line-height: 1.5; color: var(--muted); }
+.archive__browse { margin: 2rem 0 0; text-align: center; font-weight: 600; }
+@media (max-width: 520px) { .archive__item { grid-template-columns: 1fr; gap: .2rem; } }

@@ -22,6 +22,8 @@ description: "Thoughts, lessons and things I've learned along the way: engineeri
       {% endfor %}
     </div>
 
+    <p class="archive__browse"><a href="{{ '/archive/' | relative_url }}">Browse all {{ site.posts.size }} articles &rarr;</a></p>
+
     {% if paginator.total_pages > 1 %}
     <nav class="pager" aria-label="Pagination">
       {% if paginator.previous_page %}
