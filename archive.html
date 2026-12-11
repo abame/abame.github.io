@@ -1,0 +1,79 @@
+---
+layout: default
+title: Archive
+seo_title: "Archive | Albion Bame"
+description: "Every article in one place: browse by year or filter by title."
+permalink: /archive/
+---
+
+<header class="page-hero">
+  <div class="wrap wrap--narrow">
+    <p class="eyebrow">Archive</p>
+    <h1 class="display display--md">All {{ site.posts.size }} articles.</h1>
+    <p class="lead">Browse by year, or filter by title and topic. <a href="{{ '/posts/' | relative_url }}">Back to the latest posts</a>.</p>
+  </div>
+</header>
+
+<section class="section section--tight">
+  <div class="wrap wrap--narrow">
+    {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+
+    <div class="archive__tools" hidden data-archive-tools>
+      <label class="archive__label" for="archive-filter">Filter articles</label>
+      <input class="archive__input" id="archive-filter" type="search" placeholder="Type a title or topic…" autocomplete="off" data-archive-filter>
+      <p class="archive__count" role="status" aria-live="polite" data-archive-count></p>
+    </div>
+
+    {%- if years.size > 1 %}
+    <nav class="archive__years" aria-label="Jump to year">
+      {%- for y in years %}<a href="#y{{ y.name }}">{{ y.name }}</a>{% endfor %}
+    </nav>
+    {%- endif %}
+
+    {%- for y in years %}
+    <section class="archive__year" id="y{{ y.name }}" data-archive-year>
+      <h2 class="archive__year-title">{{ y.name }} <span class="archive__year-count">{{ y.items.size }}</span></h2>
+      <ul class="archive__list">
+        {%- for post in y.items %}
+        <li class="archive__item" data-archive-item data-search="{{ post.title | append: ' ' | append: post.subtitle | append: ' ' | append: post.categories | strip_html | downcase | escape }}">
+          <time class="archive__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d' }}</time>
+          <div>
+            <a class="archive__link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            {%- if post.subtitle %}<p class="archive__sub">{{ post.subtitle | truncatewords: 22 }}</p>{% endif %}
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+
+    <p class="archive__empty" hidden data-archive-empty>No articles match that filter.</p>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var tools = document.querySelector('[data-archive-tools]');
+    var input = document.querySelector('[data-archive-filter]');
+    if (!tools || !input) { return; }
+    tools.hidden = false; // the filter needs JavaScript, so it is only shown when JavaScript runs
+    var items = [].slice.call(document.querySelectorAll('[data-archive-item]'));
+    var years = [].slice.call(document.querySelectorAll('[data-archive-year]'));
+    var count = document.querySelector('[data-archive-count]');
+    var empty = document.querySelector('[data-archive-empty]');
+    function apply() {
+      var terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      items.forEach(function (li) {
+        var hay = li.getAttribute('data-search');
+        var match = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        li.hidden = !match;
+        if (match) { shown++; }
+      });
+      years.forEach(function (sec) { sec.hidden = !sec.querySelector('[data-archive-item]:not([hidden])'); });
+      empty.hidden = shown !== 0;
+      count.textContent = terms.length ? shown + ' of ' + items.length + ' articles' : '';
+    }
+    input.addEventListener('input', apply);
+  })();
+</script>
