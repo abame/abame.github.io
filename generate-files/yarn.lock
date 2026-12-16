@@ -15,12 +15,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@contentful/rich-text-html-renderer@npm:17.2.3":
-  version: 17.2.3
-  resolution: "@contentful/rich-text-html-renderer@npm:17.2.3"
+"@contentful/rich-text-html-renderer@npm:17.3.0":
+  version: 17.3.0
+  resolution: "@contentful/rich-text-html-renderer@npm:17.3.0"
   dependencies:
     "@contentful/rich-text-types": "npm:^17.2.7"
-  checksum: 10c0/8ee18c6b5d6cc05fd011b4bf2279045ac1d345cd2e1eec93c1c0286c79561abc6fa51a9bf954229fd5e412ffc0a9ed8ae07259d7f29da220afed8343669e1900
+  checksum: 10c0/516d80e8edf9b63ae6fd868944780901f9d8a78f1897aa6123492f0cdf185aa2d83f164e5e641bd3f73cca005d525399d204a202145d839018c75cb22e4d70ef
   languageName: node
   linkType: hard
 
@@ -399,7 +399,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "generate-files@workspace:."
   dependencies:
-    "@contentful/rich-text-html-renderer": "npm:17.2.3"
+    "@contentful/rich-text-html-renderer": "npm:17.3.0"
     "@types/node-fetch": "npm:2.6.13"
     "@types/nunjucks": "npm:3.2.6"
     contentful: "npm:11.12.10"
