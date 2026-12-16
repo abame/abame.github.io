@@ -57,10 +57,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/nunjucks@npm:3.2.6":
-  version: 3.2.6
-  resolution: "@types/nunjucks@npm:3.2.6"
-  checksum: 10c0/bc62c5c9305c0c63a49a55c3553393fdc84d123b4831668212380077ee6646c3ba52bc49e3c651257addf3a47d775707dcefeaf5e1b76cf7f680096939894142
+"@types/nunjucks@npm:3.2.7":
+  version: 3.2.7
+  resolution: "@types/nunjucks@npm:3.2.7"
+  checksum: 10c0/95482dc54e35b45731c8f958e107334bc39c586ab96d05f51b3a6eb851b248e7373cae7208b0bdd76941ced03e96a77b93ca80904792b1768b1f993a047d6653
   languageName: node
   linkType: hard
 
@@ -401,7 +401,7 @@ __metadata:
   dependencies:
     "@contentful/rich-text-html-renderer": "npm:17.2.3"
     "@types/node-fetch": "npm:2.6.13"
-    "@types/nunjucks": "npm:3.2.6"
+    "@types/nunjucks": "npm:3.2.7"
     contentful: "npm:11.12.10"
     contentful-management: "npm:12.21.1"
     dotenv: "npm:18.0.10"
