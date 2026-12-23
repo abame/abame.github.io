@@ -178,9 +178,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"contentful-management@npm:12.21.1":
-  version: 12.21.1
-  resolution: "contentful-management@npm:12.21.1"
+"contentful-management@npm:12.21.3":
+  version: 12.21.3
+  resolution: "contentful-management@npm:12.21.3"
   dependencies:
     "@contentful/rich-text-types": "npm:^17.0.0"
     axios: "npm:^1.15.0"
@@ -188,7 +188,7 @@ __metadata:
     fast-copy: "npm:^4.0.0"
     globals: "npm:^17.0.0"
     process: "npm:^0.11.10"
-  checksum: 10c0/076f5ae05c30c6cfffe63d115c99787f19b9d71b81fbdae928c28b0306e04169611bae4c8fcbe5982b6d3a78167f8d02006c3416f2b7caf75908d526d7217e87
+  checksum: 10c0/f5e79339ca53164a63c050e74b87deccaeacbba6ddf101c5ecadf267120b655b7b5052e4d1dfeebd4bd540df784d1fd15b96d3d9ce4d516b22d91df98e901e43
   languageName: node
   linkType: hard
 
@@ -403,7 +403,7 @@ __metadata:
     "@types/node-fetch": "npm:2.6.13"
     "@types/nunjucks": "npm:3.2.6"
     contentful: "npm:11.12.10"
-    contentful-management: "npm:12.21.1"
+    contentful-management: "npm:12.21.3"
     dotenv: "npm:18.0.10"
     fs-extra: "npm:11.4.1"
     moment: "npm:2.31.0"
