@@ -343,3 +343,10 @@ body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weigh
 .checklist li { position: relative; padding-left: 1.75rem; }
 .checklist li::before { content: ""; position: absolute; left: 0; top: .7em; width: .75rem; height: 2px; background: var(--forest); }
 .status { display: inline-block; margin: 0 0 1rem; padding: .3rem .8rem; border: 1px solid var(--forest); border-radius: 999px; font: 500 .8rem var(--font-mono); letter-spacing: .04em; color: var(--forest); }
+
+/* Book interest form */
+.field--hp { position: absolute; left: -5000px; }
+.field--check { display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; align-items: start; }
+.field--check input[type="checkbox"] { width: 1.25rem; height: 1.25rem; margin-top: .2rem; padding: 0; accent-color: var(--forest); }
+.field--check label { font-weight: 400; margin: 0; }
+.field--check .field__error { grid-column: 2; }
