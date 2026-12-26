@@ -52,9 +52,29 @@ description: "Mentoring Is Infrastructure is a forthcoming book by Albion Bame o
   </div>
 </section>
 
-{% include cta-band.html
-  title="Interested in the book?"
-  lead="There is no publication date yet, and the book is not available."
-  text="If you would like to hear when there is news, send me a message and mention the book. In the meantime, the best place to follow my thinking is the writing section."
-  href="/contact/?topic=book"
-  button="Get in touch about the book" %}
+<section class="section section--sage" aria-labelledby="interest-title">
+  <div class="wrap wrap--form">
+    <h2 id="interest-title" class="h-serif">Register your interest</h2>
+    <p>The book has no confirmed publication date and is not available yet. If you would like a short email when there is news, leave your address below. I will only use it to tell you about the book.</p>
+    <form class="form" action="https://formspree.io/f/xgeqenav" method="post" novalidate data-contact-form
+          data-success="Thank you, you’re on the list. I’ll email you when there is news about the book."
+          data-failure="Sorry, something went wrong and your address was not saved. Please try again, or write to me through the contact page.">
+      <input type="hidden" name="_subject" value="Book interest: Mentoring Is Infrastructure">
+      <input type="hidden" name="topic" value="Book interest">
+      <div class="field field--hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" data-honeypot></label></div>
+      <div class="field">
+        <label for="interest-email">Email address</label>
+        <input type="email" id="interest-email" name="email" autocomplete="email" required data-error="Please enter a valid email address." aria-describedby="interest-email-error">
+        <p class="field__error" id="interest-email-error" role="alert"></p>
+      </div>
+      <div class="field field--check">
+        <input type="checkbox" id="interest-consent" name="consent" value="yes" required data-error="Please confirm so I know you want to hear from me." aria-describedby="interest-consent-error">
+        <label for="interest-consent">Yes, email me about “Mentoring Is Infrastructure”. I can ask to be removed at any time. See the <a href="/privacy/">privacy policy</a>.</label>
+        <p class="field__error" id="interest-consent-error" role="alert"></p>
+      </div>
+      <div class="form__status" data-form-status role="status" aria-live="polite"></div>
+      <button type="submit" class="btn btn--primary">Notify me</button>
+    </form>
+    <p class="note">Rather talk first? <a href="/contact/?topic=book">Send me a message about the book</a>.</p>
+  </div>
+</section>

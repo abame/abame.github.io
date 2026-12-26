@@ -33,56 +33,54 @@
     }
   }
 
-  // ---- Contact form (posts to the existing Formspree endpoint) ----
-  var form = document.querySelector('[data-contact-form]');
-  if (!form || !window.fetch) { return; }
+  // ---- Forms (contact and book interest) post to Formspree ----
+  var forms = document.querySelectorAll('[data-contact-form]');
+  if (!forms.length || !window.fetch) { return; }
 
-  var status = document.getElementById('form-status');
-  var button = document.getElementById('sendMessageButton');
-  var messages = {
-    name: 'Please enter your name.',
-    email: 'Please enter a valid email address.',
-    message: 'Please write a message.'
-  };
+  Array.prototype.forEach.call(forms, function (form) {
+    var status = form.querySelector('[data-form-status]');
+    var button = form.querySelector('[type="submit"]');
+    var fieldSel = 'input:not([type="hidden"]):not([data-honeypot]), textarea';
 
-  function validateField(input) {
-    var err = document.getElementById(input.id + '-error');
-    var ok = input.value.trim() !== '' && input.checkValidity();
-    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
-    if (err) { err.textContent = ok ? '' : messages[input.id]; }
-    return ok;
-  }
+    function validateField(input) {
+      var err = document.getElementById(input.id + '-error');
+      var ok = input.type === 'checkbox' ? input.checked : (input.value.trim() !== '' && input.checkValidity());
+      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (err) { err.textContent = ok ? '' : (input.getAttribute('data-error') || 'Please check this field.'); }
+      return ok;
+    }
 
-  Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (el) {
-    el.addEventListener('blur', function () { validateField(el); });
-    el.addEventListener('input', function () {
-      if (el.getAttribute('aria-invalid') === 'true') { validateField(el); }
+    Array.prototype.forEach.call(form.querySelectorAll(fieldSel), function (el) {
+      el.addEventListener('blur', function () { validateField(el); });
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () {
+        if (el.getAttribute('aria-invalid') === 'true') { validateField(el); }
+      });
     });
-  });
 
-  function show(kind, text) {
-    status.className = 'form__status is-' + kind;
-    status.textContent = text;
-  }
+    function show(kind, text) {
+      status.className = 'form__status is-' + kind;
+      status.textContent = text;
+    }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var fields = Array.prototype.slice.call(form.querySelectorAll('input, textarea'));
-    var invalid = fields.filter(function (f) { return !validateField(f); });
-    if (invalid.length) { invalid[0].focus(); return; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fields = Array.prototype.slice.call(form.querySelectorAll(fieldSel));
+      var invalid = fields.filter(function (f) { return !validateField(f); });
+      if (invalid.length) { invalid[0].focus(); return; }
 
-    button.disabled = true;
-    show('success', 'Sending…');
-    fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    }).then(function (res) {
-      if (!res.ok) { throw new Error('Request failed'); }
-      form.reset();
-      show('success', 'Thank you, your message has been sent. I’ll get back to you soon.');
-    }).catch(function () {
-      show('error', 'Sorry, something went wrong and your message was not sent. Please try again, or email me directly.');
-    }).then(function () { button.disabled = false; });
+      button.disabled = true;
+      show('success', 'Sending…');
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function (res) {
+        if (!res.ok) { throw new Error('Request failed'); }
+        form.reset();
+        show('success', form.getAttribute('data-success') || 'Thank you, your message has been sent. I’ll get back to you soon.');
+      }).catch(function () {
+        show('error', form.getAttribute('data-failure') || 'Sorry, something went wrong and your message was not sent. Please try again, or email me directly.');
+      }).then(function () { button.disabled = false; });
+    });
   });
 })();

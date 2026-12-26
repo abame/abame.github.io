@@ -21,12 +21,12 @@ description: "Thinking about your next career move, navigating a technical chall
     <form class="form" id="contact-form" action="https://formspree.io/f/xgeqenav" method="post" novalidate data-contact-form>
       <div class="field">
         <label for="name">Name</label>
-        <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+        <input type="text" id="name" name="name" autocomplete="name" required data-error="Please enter your name." aria-describedby="name-error">
         <p class="field__error" id="name-error" role="alert"></p>
       </div>
       <div class="field">
         <label for="email">Email address</label>
-        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+        <input type="email" id="email" name="email" autocomplete="email" required data-error="Please enter a valid email address." aria-describedby="email-error">
         <p class="field__error" id="email-error" role="alert"></p>
       </div>
       <div class="field">
@@ -43,10 +43,10 @@ description: "Thinking about your next career move, navigating a technical chall
       </div>
       <div class="field">
         <label for="message">Message</label>
-        <textarea id="message" name="message" rows="6" required aria-describedby="message-error"></textarea>
+        <textarea id="message" name="message" rows="6" required data-error="Please write a message." aria-describedby="message-error"></textarea>
         <p class="field__error" id="message-error" role="alert"></p>
       </div>
-      <div class="form__status" id="form-status" role="status" aria-live="polite"></div>
+      <div class="form__status" id="form-status" data-form-status role="status" aria-live="polite"></div>
       <button type="submit" class="btn btn--primary" id="sendMessageButton">Send message</button>
     </form>
     <p class="note">Prefer another route? Find me on <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" rel="me noopener">LinkedIn</a> or write to <a href="mailto:{{ site.email | encode_email }}">{{ site.email | encode_email }}</a>.</p>
