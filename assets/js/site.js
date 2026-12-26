@@ -22,6 +22,17 @@
     });
   }
 
+  // ---- Contact topic can be preselected, e.g. /contact/?topic=book ----
+  var topicSelect = document.getElementById('topic');
+  if (topicSelect && window.URLSearchParams) {
+    var wanted = new URLSearchParams(window.location.search).get('topic');
+    if (wanted) {
+      Array.prototype.forEach.call(topicSelect.options, function (o) {
+        if (o.getAttribute('data-param') === wanted) { topicSelect.value = o.value; }
+      });
+    }
+  }
+
   // ---- Contact form (posts to the existing Formspree endpoint) ----
   var form = document.querySelector('[data-contact-form]');
   if (!form || !window.fetch) { return; }

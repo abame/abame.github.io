@@ -3,7 +3,7 @@ layout: default
 permalink: /mentoring/
 title: Mentoring
 seo_title: "Engineering Mentoring | Albion Bame"
-description: "Mentoring for software engineers growing into senior, beyond senior, or into technical leadership: open conversations and ongoing mentoring with Albion Bame."
+description: "Mentoring for software engineers growing into senior, beyond senior, or into Staff and Principal technical leadership: open conversations and ongoing mentoring with Albion Bame."
 ---
 
 <header class="page-hero">
@@ -17,12 +17,21 @@ description: "Mentoring for software engineers growing into senior, beyond senio
 <section class="section section--tight" aria-labelledby="for-title">
   <div class="wrap wrap--narrow prose">
     <h2 id="for-title" class="h-serif">Who mentoring is for</h2>
-    <p>For software engineers at different points in their careers: moving from mid-level to senior, stepping into Staff and Principal responsibilities, or growing as a technical leader. You don’t need to have it all figured out. Often the most useful conversations start with “I’m not sure what my next step is.”</p>
+    <p>For software engineers at different points in their careers: growing into senior responsibilities, working at senior level and beyond, or developing as a Staff or Principal engineer. You don’t need to have it all figured out. Often the most useful conversations start with “I’m not sure what my next step is.”</p>
   </div>
 </section>
 
-{% include mentoring-journeys.html %}
-{% include mentoring-topics.html %}
+{% include mentoring-journeys.html detail=true %}
+
+<section class="section section--tight" aria-labelledby="challenges-title">
+  <div class="wrap wrap--narrow prose">
+    <h2 id="challenges-title" class="h-serif">Challenges we can work through</h2>
+    <p>Mentoring can start with a specific problem or a broader development goal. Some examples include:</p>
+    <ul class="checklist">
+      {% for c in site.data.mentoring.challenges %}<li>{{ c }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
 
 <section class="section" aria-labelledby="formats-title">
   <div class="wrap">
@@ -39,23 +48,24 @@ description: "Mentoring for software engineers growing into senior, beyond senio
         {% if f.id == 'open' %}
         <p class="card__text">Come with a question, a decision or just a half-formed thought. There’s no preparation required and no commitment beyond the conversation itself.</p>
         {% else %}
-        <p class="card__text">We agree on what you want to work towards, check in regularly, and adjust as your situation changes.</p>
+        <p class="card__text">A continuing relationship with regular conversations. We agree on what you want to work towards, check in over time, and adjust as your situation changes.</p>
         {% endif %}
       </article>
       {% endfor %}
     </div>
+    <p class="note">Most people start with an initial conversation. It helps us understand your situation, what you want to achieve and whether ongoing mentoring would be useful. It doesn’t commit you to anything further.</p>
   </div>
 </section>
 
 <section class="section section--ivory-2" aria-labelledby="philosophy-title">
   <div class="wrap wrap--split">
     <div>
-      <p class="eyebrow">My philosophy</p>
+      <p class="eyebrow">Experience and approach</p>
       <h2 id="philosophy-title" class="h-serif">Great engineering is about more than writing code.</h2>
     </div>
     <div class="prose">
-      <p>I believe growth comes from developing judgement, communicating clearly, making thoughtful decisions and learning from others. So I try to ask better questions rather than hand out answers, share experience as perspective rather than prescription, and help you find the approach that fits you.</p>
-      <p>I’ll listen, challenge assumptions where it helps, and always aim to leave you with something practical to try next.</p>
+      <p>My perspective comes from working across software engineering, architecture, technical leadership and complex engineering organisations. Much of my work has involved making technical knowledge, decisions and practices transferable, so that teams become less dependent on individual experts.</p>
+      <p>I approach mentoring in the same way: understand the problem and the outcome someone wants to achieve, explore the available options, challenge assumptions where useful and identify practical next steps. I try to ask better questions rather than hand out answers, and to share experience as perspective rather than prescription.</p>
     </div>
   </div>
 </section>
@@ -75,4 +85,7 @@ description: "Mentoring for software engineers growing into senior, beyond senio
   </div>
 </section>
 
-{% include cta-band.html %}
+{% include cta-band.html
+  title="Let’s talk about where you are and where you want to go."
+  lead="Tell me about the engineering challenges you’re facing and what you’d like mentoring to help with."
+  text="Whether it’s a specific problem or a broader goal, a first conversation is a chance to talk it through and see whether working together would be useful. There’s no commitment beyond that." %}

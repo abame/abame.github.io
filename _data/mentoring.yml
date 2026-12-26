@@ -5,6 +5,14 @@ journeys:
     label: "Growing into senior"
     number: "01"
     description: "Build confidence, ownership, technical depth and independence."
+    audience: "For mid-level engineers and engineers approaching senior responsibilities."
+    focus:
+      - Developing engineering judgement
+      - Taking ownership of problems beyond assigned tasks
+      - Becoming more independent in problem-solving
+      - Understanding technical trade-offs
+      - Communicating decisions and reasoning
+      - Building confidence through practical experience
     topics:
       - Engineering craft
       - Problem-solving
@@ -15,6 +23,14 @@ journeys:
     label: "Growing beyond senior"
     number: "02"
     description: "Develop architectural judgement, influence and technical strategy."
+    audience: "For senior engineers taking on broader technical responsibilities."
+    focus:
+      - Architectural judgement and technical decisions
+      - Influencing across teams
+      - Navigating technical disagreements
+      - Balancing delivery with long-term engineering quality
+      - Taking ownership of technical domains
+      - Developing other engineers
     topics:
       - System architecture
       - Technical strategy
@@ -25,12 +41,28 @@ journeys:
     label: "Growing as a technical leader"
     number: "03"
     description: "Improve communication, decision-making and the ability to help others succeed."
+    audience: "For Staff and Principal engineers."
+    focus:
+      - Technical strategy and organisational influence
+      - Creating leverage through other people and systems
+      - Improving engineering practices and decision-making
+      - Reducing knowledge silos and individual dependencies
+      - Mentoring and developing technical leaders
+      - Leading through ambiguity and organisational change
     topics:
       - Technical leadership
       - Communication
       - Mentoring others
       - Influence without authority
       - Decision-making
+
+challenges:
+  - "Taking ownership of a problem that has no obvious solution."
+  - "Developing the judgement to make and explain technical decisions."
+  - "Moving from individual delivery to influencing a wider engineering organisation."
+  - "Navigating a transition into senior, Staff or Principal responsibilities."
+  - "Helping other engineers become more independent."
+  - "Making technical knowledge and decisions less dependent on individual people."
 
 topics:
   - icon: code

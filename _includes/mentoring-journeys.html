@@ -10,13 +10,25 @@
       <article class="card card--{{ j.id }}">
         <p class="card__num" aria-hidden="true">{{ j.number }}</p>
         <h3 class="h-serif card__title">{{ j.label }}</h3>
+        {%- if include.detail %}
+        <p class="card__text">{{ j.audience }}</p>
+        <p class="card__label">Focus areas</p>
+        <ul class="taglist">
+          {% for t in j.focus %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        {%- else %}
         <p class="card__text">{{ j.description }}</p>
         <ul class="taglist">
           {% for t in j.topics %}<li>{{ t }}</li>{% endfor %}
         </ul>
+        {%- endif %}
       </article>
       {% endfor %}
     </div>
+    {%- if include.detail %}
+    <p class="note">These are starting points, not rungs on a ladder. Careers rarely follow one path, and many engineers recognise themselves in more than one of these. Come with whichever challenge is on your mind.</p>
+    {%- else %}
     <p class="note">These are entry points, not programmes. Come with whichever challenge is on your mind.</p>
+    {%- endif %}
   </div>
 </section>
