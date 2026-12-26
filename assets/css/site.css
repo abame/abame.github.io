@@ -335,3 +335,11 @@ body.modern main :is(h1, h2, h3, h4) { font-family: var(--font-sans); font-weigh
 .archive__sub { margin: .25rem 0 0; font-size: .92rem; line-height: 1.5; color: var(--muted); }
 .archive__browse { margin: 2rem 0 0; text-align: center; font-weight: 600; }
 @media (max-width: 520px) { .archive__item { grid-template-columns: 1fr; gap: .2rem; } }
+
+/* Mentoring and book pages */
+.card__label { margin: 1.25rem 0 0; font: 500 .75rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.card__label + .taglist { margin-top: .5rem; }
+.checklist { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .75rem; }
+.checklist li { position: relative; padding-left: 1.75rem; }
+.checklist li::before { content: ""; position: absolute; left: 0; top: .7em; width: .75rem; height: 2px; background: var(--forest); }
+.status { display: inline-block; margin: 0 0 1rem; padding: .3rem .8rem; border: 1px solid var(--forest); border-radius: 999px; font: 500 .8rem var(--font-mono); letter-spacing: .04em; color: var(--forest); }
