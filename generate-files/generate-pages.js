@@ -46,6 +46,6 @@ client.getEntries({order: 'sys.createdAt', content_type: contentType})
                 questionsAnswers: groupedQuestionsAnswers,
                 tags: entry.metadata.tags.map((tag) => capitalize(tag.sys.id.replace(/([a-z0-9])([A-Z])/g, '$1 $2'))).join(', ')
             });
-            outputFileSync(`../_${directory}/${published.format('YYYY-MM-DD')}-${toKebabCase(entry.fields.title)}.html`, html);
+            outputFileSync(`../_${directory}/${published.format('YYYY-MM-DD')}-${entry.fields.slug ?? toKebabCase(entry.fields.title)}.html`, html);
         }
     });
